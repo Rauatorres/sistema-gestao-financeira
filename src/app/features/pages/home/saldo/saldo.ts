@@ -19,7 +19,7 @@ export class Saldo {
   // private valorInput = viewChild.required<ElementRef<HTMLInputElement>>('valorInput');
   valorString = '0.00';
   operacao = {
-    valor: +this.valorString,
+    valor: 0,
     titulo: '',
   };
 
@@ -29,6 +29,7 @@ export class Saldo {
 
   aoMudarValor(valorAtual: string) {
     this.valorString = parseFloat(valorAtual).toFixed(2);
+    this.operacao.valor = parseFloat(this.valorString);
   }
 
   // aoMudarValor(valorDigitado: string) {

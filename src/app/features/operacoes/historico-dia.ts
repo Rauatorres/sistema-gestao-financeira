@@ -1,33 +1,41 @@
-import { Service, signal } from '@angular/core';
+import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { OperacaoDia } from '../../shared/model/operacao-dia';
+import { Auth } from '../../core/api/auth';
+import { Api } from '../../core/api/api';
+import { Unsubscriber } from '../../shared/utils/unsubscriber';
+import { OperacaoCriarResponseDto } from '../../shared/model/operacao-criar-response-dto';
 
 @Service()
 export class HistoricoDia {
-  operacoes = signal<OperacaoDia[]>([
-    {
-      id: '1',
-      valor: -50,
-      titulo: 'fksalmsalkdmsakdsaasdmlçdmsaldsmadsadsa',
-    },
-    {
-      id: '2',
-      valor: 500,
-      titulo: 'teste',
-    },
-    {
-      id: '3',
-      valor: 15000000,
-      titulo: 'teste',
-    },
-    {
-      id: '4',
-      valor: 500000,
-      titulo: 'teste',
-    },
-  ]);
+  private api = inject(Api);
+  private destroyRef = inject(DestroyRef);
+  private unsubscriber = inject(Unsubscriber);
+
+  operacoes = signal<OperacaoDia[]>([]);
+
+  constructor() {
+    const subscription = this.api.get<OperacaoDia[]>('operacao').subscribe({
+      next: (res) => {
+        this.operacoes.set(res);
+      },
+    });
+
+    this.unsubscriber.config(this.destroyRef, subscription);
+  }
 
   adicionar(operacao: OperacaoDia) {
-    this.operacoes.update((operacoesAtuais) => [...operacoesAtuais, operacao]);
+    // console.log(operacao.valor);
+    const subscription = this.api.post<OperacaoCriarResponseDto>('operacao', operacao).subscribe({
+      next: (response) => {
+        this.operacoes.update((operacoesAtuais) => [...operacoesAtuais, response.operacao]);
+        console.log(response);
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
+
+    this.unsubscriber.config(this.destroyRef, subscription);
   }
 
   remover(id: string) {

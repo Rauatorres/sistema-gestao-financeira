@@ -51,19 +51,18 @@ export class Login {
 
   onSubmit() {
     if (this.form.valid) {
-      // console.log('formulário válido');
-      const subscription = this.auth
-        .login(this.form.controls.nome.value!, this.form.controls.senha.value!)
-        .subscribe({
-          complete: () => {
-            console.log(this.auth.token);
-            this.router.navigate(['/home']);
-          },
-          error: (error) => {
-            console.log(error);
-            this.errorMsg.set(error.error.message);
-          },
-        });
+      const nome = this.form.controls.nome.value!;
+      const senha = this.form.controls.senha.value!;
+
+      const subscription = this.auth.login(nome, senha).subscribe({
+        complete: () => {
+          this.router.navigate(['/home']);
+        },
+        error: (error) => {
+          console.log(error);
+          this.errorMsg.set(error.error.message);
+        },
+      });
       this.destroyRef.onDestroy(() => subscription.unsubscribe());
     }
   }
