@@ -46,7 +46,7 @@
     </div>
 
     <div>
-      <p appInvalidMessage>*o nome de usuário ou senha está incorreto</p>
+      <p appInvalidMessage>{{ errorMsg() }}</p>
     </div>
 
     <button class="button main" type="submit" [disabled]="!form.valid">Login</button>

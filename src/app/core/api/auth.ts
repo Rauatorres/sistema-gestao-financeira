@@ -17,8 +17,8 @@ export class Auth {
   }
 
   login(nome: string, senha: string) {
-    this.httpClient
-      .post<LoginResponseDTO>(this.url + '/usuario/login', {
+    return this.httpClient
+      .post<LoginResponseDTO>(this.url + 'usuario/login', {
         nome,
         senha,
       })
