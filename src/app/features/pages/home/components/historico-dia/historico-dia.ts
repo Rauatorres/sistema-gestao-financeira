@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { HistoricoDia as HistoricoDiaService } from '../../../../operacoes/historico-dia';
 import { HistoricoDiaRegistro } from './historico-dia-registro/historico-dia-registro';
-import { OperacaoDia } from '../../../../../shared/model/operacao-dia';
+import { Operacao } from '../../../../../shared/model/operacao';
 import { Operacoes } from '../../../../operacoes/operacoes';
 
 @Component({

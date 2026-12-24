@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { Input } from '../../../../shared/ui/components/input/input';
-import { RegistrosHistorico } from './registros-historico';
+import { RegistrosHistorico } from '../../../operacoes/registros-historico';
 import { DateToStringPipe } from '../../../../shared/pipes/date-to-string-pipe';
 import { FormsModule } from '@angular/forms';
 import { ValorOperacaoPipe } from '../../../../shared/pipes/valor-operacao-pipe';
@@ -14,7 +14,7 @@ import { ValorOperacaoPipe } from '../../../../shared/pipes/valor-operacao-pipe'
 })
 export class Historico {
   private registrosHistoricoService = inject(RegistrosHistorico);
-  registros = this.registrosHistoricoService.registros;
+  registros = this.registrosHistoricoService.registros();
   private date = new Date();
   dataSelecionada = signal({
     dia: '',
@@ -28,32 +28,32 @@ export class Historico {
   };
   // filtro = signal<'tudo' | 'dia' | 'mes'>('tudo');
 
-  get registrosFiltrados() {
-    return computed(() =>
-      this.registros.filter((registro) => {
-        if (this.dataSelecionada().ano != '' && this.dataSelecionada().ano != null) {
-          if (this.dataSelecionada().mes != '' && this.dataSelecionada().mes != null) {
-            if (this.dataSelecionada().dia != '' && this.dataSelecionada().dia != null) {
-              return (
-                registro.data.getFullYear().toString() == this.dataSelecionada().ano &&
-                (registro.data.getMonth() + 1).toString() == this.dataSelecionada().mes &&
-                registro.data.getDate().toString() == this.dataSelecionada().dia
-              );
-            }
+  // get registrosFiltrados() {
+  //   return computed(() =>
+  //     this.registros.filter((registro) => {
+  //       if (this.dataSelecionada().ano != '' && this.dataSelecionada().ano != null) {
+  //         if (this.dataSelecionada().mes != '' && this.dataSelecionada().mes != null) {
+  //           if (this.dataSelecionada().dia != '' && this.dataSelecionada().dia != null) {
+  //             return (
+  //               registro.data.getFullYear().toString() == this.dataSelecionada().ano &&
+  //               (registro.data.getMonth() + 1).toString() == this.dataSelecionada().mes &&
+  //               registro.data.getDate().toString() == this.dataSelecionada().dia
+  //             );
+  //           }
 
-            return (
-              registro.data.getFullYear().toString() == this.dataSelecionada().ano &&
-              (registro.data.getMonth() + 1).toString() == this.dataSelecionada().mes
-            );
-          }
+  //           return (
+  //             registro.data.getFullYear().toString() == this.dataSelecionada().ano &&
+  //             (registro.data.getMonth() + 1).toString() == this.dataSelecionada().mes
+  //           );
+  //         }
 
-          return registro.data.getFullYear().toString() == this.dataSelecionada().ano;
-        } else {
-          return this.registros;
-        }
-      }),
-    );
-  }
+  //         return registro.data.getFullYear().toString() == this.dataSelecionada().ano;
+  //       } else {
+  //         return this.registros;
+  //       }
+  //     }),
+  //   );
+  // }
 
   aoDigitarDia(event: Event) {
     const input = event.target as HTMLInputElement;

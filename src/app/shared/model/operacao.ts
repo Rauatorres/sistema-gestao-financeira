@@ -1,6 +1,6 @@
-export interface RegistroHistorico {
+export interface Operacao {
   id: string;
   valor: number;
   titulo: string;
-  data: Date;
+  data?: string;
 }

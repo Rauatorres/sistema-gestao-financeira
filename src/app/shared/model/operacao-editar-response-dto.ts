@@ -1,6 +1,6 @@
-import { OperacaoDia } from './operacao-dia';
+import { Operacao } from './operacao';
 
 export interface OperacaoEditarResponseDto {
   message: string;
-  operacao: OperacaoDia;
+  operacao: Operacao;
 }

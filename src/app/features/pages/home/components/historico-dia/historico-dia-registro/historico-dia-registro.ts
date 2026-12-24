@@ -8,7 +8,7 @@ import {
   viewChild,
   ViewChild,
 } from '@angular/core';
-import { OperacaoDia } from '../../../../../../shared/model/operacao-dia';
+import { Operacao } from '../../../../../../shared/model/operacao';
 import { BotaoDeletar } from '../../../../../../shared/ui/components/botao-deletar/botao-deletar';
 import { ValorOperacaoPipe } from '../../../../../../shared/pipes/valor-operacao-pipe';
 import { HistoricoDia } from '../../../../../operacoes/historico-dia';
@@ -25,8 +25,8 @@ import { MatIcon } from '@angular/material/icon';
   },
 })
 export class HistoricoDiaRegistro {
-  registro = input.required<OperacaoDia>();
-  onDeletar = output<OperacaoDia>();
+  registro = input.required<Operacao>();
+  onDeletar = output<Operacao>();
   tituloModoEditar = signal(false);
   editarTituloInputElement = viewChild<ElementRef<HTMLInputElement>>('editarTitulo');
   historicoDiaService = inject(HistoricoDia);

@@ -1,30 +1,38 @@
-import { DestroyRef, inject, Service, signal } from '@angular/core';
-import { OperacaoDia } from '../../shared/model/operacao-dia';
+import { DestroyRef, effect, inject, Service, signal } from '@angular/core';
+import { Operacao } from '../../shared/model/operacao';
 import { Api } from '../../core/api/api';
 import { Unsubscriber } from '../../shared/utils/unsubscriber';
 import { OperacaoCriarResponseDto } from '../../shared/model/operacao-criar-response-dto';
 import { OperacaoDeletarResponseDto } from '../../shared/model/operacao-deletar-response-dto';
 import { OperacaoEditarResponseDto } from '../../shared/model/operacao-editar-response-dto';
+import { RegistrosHistorico } from './registros-historico';
 
 @Service()
 export class HistoricoDia {
   private api = inject(Api);
   private destroyRef = inject(DestroyRef);
   private unsubscriber = inject(Unsubscriber);
+  private registrosHistorico = inject(RegistrosHistorico);
 
-  operacoes = signal<OperacaoDia[]>([]);
+  operacoes = signal<Operacao[]>([]);
 
   constructor() {
-    const subscription = this.api.get<OperacaoDia[]>('operacao').subscribe({
-      next: (res) => {
-        this.operacoes.set(res);
-      },
-    });
+    effect(() => {
+      const hojeDate = new Date();
+      const hoje = `${hojeDate.getFullYear()}-${hojeDate.getMonth()}-${hojeDate.getDate()}`;
 
-    this.unsubscriber.config(this.destroyRef, subscription);
+      for (let registro of this.registrosHistorico.registros()) {
+        const dataRegistroDate = new Date(registro.data!);
+        const dataRegistro = `${dataRegistroDate.getFullYear()}-${dataRegistroDate.getMonth()}-${dataRegistroDate.getDate()}`;
+
+        if (hoje == dataRegistro) {
+          this.operacoes.update((operacoesExistentes) => [...operacoesExistentes, registro]);
+        }
+      }
+    });
   }
 
-  adicionar(operacao: OperacaoDia) {
+  adicionar(operacao: Operacao) {
     // console.log(operacao.valor);
     const subscription = this.api.post<OperacaoCriarResponseDto>('operacao', operacao).subscribe({
       next: (response) => {
