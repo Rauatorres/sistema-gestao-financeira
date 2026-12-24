@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   FormGroup,
   FormControl,
@@ -10,6 +10,7 @@ import { MatIcon } from '@angular/material/icon';
 import { InvalidMessage } from '../../../shared/ui/directives/invalid-message';
 import { Input } from '../../../shared/ui/components/input/input';
 import { RouterLink } from '@angular/router';
+import { CadastrarService } from '../../usuario/cadastrar-service';
 
 @Component({
   imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage],
@@ -18,6 +19,8 @@ import { RouterLink } from '@angular/router';
   templateUrl: './cadastrar.html',
 })
 export class Cadastrar {
+  private cadastrarService = inject(CadastrarService);
+
   form = new FormGroup({
     nome: new FormControl('', {
       validators: [Validators.required],
@@ -66,6 +69,10 @@ export class Cadastrar {
     // console.log(this.form.valid);
     // // if (this.form.valid) {
     // // }
+    this.cadastrarService.cadastrar(
+      this.form.controls.nome.value!,
+      this.form.controls.senhaGroup.controls.senha.value!,
+    );
   }
 
   private confirmarSenha(controlName1: string, controleName2: string) {
