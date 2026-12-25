@@ -9,13 +9,15 @@ export class CadastrarService {
   private url = this.apiConfigs.url;
 
   cadastrar(nome: string, senha: string) {
-    this.http.post<{ message: string }>(this.url + 'usuario/cadastrar', { nome, senha }).subscribe({
-      error: (err) => {
-        console.log(err);
-      },
-      next: (res) => {
-        console.log(res.message);
-      },
-    });
+    this.http
+      .post<{ message: string }>(this.url + '/usuario/cadastrar', { nome, senha })
+      .subscribe({
+        error: (err) => {
+          console.log(err);
+        },
+        next: (res) => {
+          console.log(res.message);
+        },
+      });
   }
 }

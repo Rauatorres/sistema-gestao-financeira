@@ -34,7 +34,7 @@ export class HistoricoDia {
 
   adicionar(operacao: Operacao) {
     // console.log(operacao.valor);
-    const subscription = this.api.post<OperacaoCriarResponseDto>('operacao', operacao).subscribe({
+    const subscription = this.api.post<OperacaoCriarResponseDto>('/operacao', operacao).subscribe({
       next: (response) => {
         this.operacoes.update((operacoesAtuais) => [...operacoesAtuais, response.operacao]);
         console.log(response.message);
@@ -48,7 +48,7 @@ export class HistoricoDia {
   }
 
   remover(id: string) {
-    const subscription = this.api.delete<OperacaoDeletarResponseDto>(`operacao/${id}`).subscribe({
+    const subscription = this.api.delete<OperacaoDeletarResponseDto>(`/operacao/${id}`).subscribe({
       next: (res) => {
         this.operacoes.update((operacoesAtuais) =>
           operacoesAtuais.filter((operacao) => operacao.id != res.operacaoId.toString()),

@@ -5,7 +5,6 @@ import { RegistrosHistorico } from './registros-historico';
 
 @Service()
 export class Saldo {
-  private api = inject(Api);
   private registrosHistorico = inject(RegistrosHistorico);
 
   saldo = computed(() => {

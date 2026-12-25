@@ -2,5 +2,7 @@
 @if (isViewportWidthLarge()) {
   <nav app-navbar></nav>
 } @else {
-  <a href="" class="logout-button"><mat-icon class="logout-button-icon">logout</mat-icon></a>
+  <a (click)="logout()" class="logout-button"
+    ><mat-icon class="logout-button-icon">logout</mat-icon></a
+  >
 }

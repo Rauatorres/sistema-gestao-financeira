@@ -12,7 +12,7 @@ export class RegistrosHistorico {
   registros = signal<Operacao[]>([]);
 
   constructor() {
-    const subscription = this.api.get<Operacao[]>('operacao').subscribe({
+    const subscription = this.api.get<Operacao[]>('/operacao').subscribe({
       next: (res) => {
         this.registros.set(res);
       },
