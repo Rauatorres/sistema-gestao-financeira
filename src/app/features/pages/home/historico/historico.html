@@ -56,17 +56,17 @@
       <div class="celula-tabela-historico">Data</div>
     </div>
     <ul class="lista-registros">
-      <!-- @for (registro of registrosFiltrados(); track registro.id) {
+      @for (registro of registrosFiltrados(); track registro.id) {
         <li class="linha-tabela-historico">
           <span class="celula-tabela-historico" [class.negativo]="registro.valor < 0">{{
             registro.valor | valorOperacao
           }}</span>
           <span class="celula-tabela-historico titulo-do-registro">{{ registro.titulo }}</span>
           <span class="celula-tabela-historico data-do-registro">{{
-            registro.data | dateToString
+            stringToDate(registro.data!) | dateToString
           }}</span>
         </li>
-      } -->
+      }
     </ul>
   </div>
   <button class="mostrar-mais-button">
