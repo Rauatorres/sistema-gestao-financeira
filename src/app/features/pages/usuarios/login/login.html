@@ -4,32 +4,9 @@
     titulo="Bem vindo ao seu app de gestão financeira"
     [formGroup]="form"
     (submit)="onSubmit()"
-  >
-    <app-usuarios-form-input-field
-      [nome]="'nome'"
-      [titulo]="'Nome de usuário'"
-      [validator]="isNomeInvalido"
-      [errorMessage]="`O campo 'Nome' não pode estar vazio`"
-      [placeholder]="'Nome'"
-      icon="person"
-      [type]="'text'"
-    />
-
-    <app-usuarios-form-input-field
-      [nome]="'senha'"
-      [titulo]="'Senha'"
-      [validator]="isSenhaInvalida"
-      [errorMessage]="`O campo 'Senha' não pode estar vazio`"
-      [placeholder]="'Senha'"
-      [icon]="'lock'"
-      [type]="'password'"
-    />
-
-    <div>
-      <p appInvalidMessage>{{ errorMsg() }}</p>
-    </div>
-
-    <button class="button main" type="submit" [disabled]="!form.valid">Login</button>
-    <a class="button normal" routerLink="/cadastrar">Cadastrar</a>
-  </form>
+    [inputFields]="inputFields"
+    [submitButton]="loginButton"
+    [redirectButton]="cadastrarButton"
+    [submitFailedMessage]="errorMsg()"
+  ></form>
 </section>

@@ -1,2 +1,22 @@
 <h1 class="form-title">{{ titulo() }}</h1>
-<ng-content></ng-content>
+
+@for (inputField of inputFields(); track tracker(inputField)) {
+  @if ('formGroupName' in inputField) {
+    <div [formGroupName]="inputField.formGroupName">
+      @for (inputFieldNested of inputField.controls; track inputFieldNested.nome) {
+        <app-usuarios-form-input-field [field]="inputFieldNested" />
+      }
+    </div>
+  } @else {
+    <app-usuarios-form-input-field [field]="inputField" />
+  }
+}
+
+<div>
+  <p appInvalidMessage>{{ submitFailedMessage() }}</p>
+</div>
+
+<button class="button main" type="submit" [disabled]="!submitButton().valid()">
+  {{ submitButton().text }}
+</button>
+<a class="button normal" [routerLink]="[redirectButton().url]">{{ redirectButton().text }}</a>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   FormGroup,
   FormControl,
@@ -9,17 +9,24 @@ import {
 import { MatIcon } from '@angular/material/icon';
 import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
 import { Input } from '../../../../shared/ui/components/input/input';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CadastrarService } from '../../../usuario/cadastrar-service';
+import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
+import { Auth } from '../../../../core/api/auth';
+import { InputField } from '../../../../shared/model/input-field';
+import { InputFieldGroup } from '../../../../shared/model/input-field-group';
 
 @Component({
-  imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage],
+  imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage, UsuariosForm],
   selector: 'app-cadastrar',
   styleUrl: './cadastrar.css',
   templateUrl: './cadastrar.html',
 })
 export class Cadastrar {
   private cadastrarService = inject(CadastrarService);
+  private router = inject(Router);
+  private auth = inject(Auth);
+  errorMsg = signal<string>('');
 
   form = new FormGroup({
     nome: new FormControl('', {
@@ -64,15 +71,76 @@ export class Cadastrar {
     );
   }
 
+  inputFields: (InputField | InputFieldGroup)[] = [
+    {
+      nome: 'nome',
+      type: 'text',
+      titulo: 'Nome de usuário',
+      validator: () => this.isNomeInvalido,
+      errorMessage: `O campo 'Nome' não pode estar vazio`,
+      placeholder: 'Nome',
+    },
+    {
+      formGroupName: 'senhaGroup',
+      controls: [
+        {
+          nome: 'senha',
+          type: 'password',
+          titulo: 'Senha',
+          validator: () => this.isSenhaInvalida,
+          errorMessage: `O campo 'Senha' não pode estar vazio`,
+          placeholder: 'Senha',
+        },
+        {
+          nome: 'confirmarSenha',
+          type: 'password',
+          titulo: 'Confirmar senha',
+          validator: () => this.isConfirmarSenhaInvalido,
+          errorMessage: `As duas senhas tem que ser iguais`,
+          placeholder: 'Senha',
+        },
+      ],
+    },
+  ];
+
+  cadastrarButton = {
+    text: 'Cadastrar',
+    valid: () => this.form.valid,
+  };
+
+  voltarParaLoginButton = {
+    text: 'Voltar para login',
+    url: '/',
+  };
+
   onSubmit() {
-    // console.log('teste');
-    // console.log(this.form.valid);
-    // // if (this.form.valid) {
-    // // }
-    this.cadastrarService.cadastrar(
-      this.form.controls.nome.value!,
-      this.form.controls.senhaGroup.controls.senha.value!,
-    );
+    this.cadastrarService
+      .cadastrar(
+        this.form.controls.nome.value!,
+        this.form.controls.senhaGroup.controls.senha.value!,
+      )
+      .subscribe({
+        next: (res) => {
+          alert(res);
+          this.auth
+            .login(
+              this.form.controls.nome.value!,
+              this.form.controls.senhaGroup.controls.senha.value!,
+            )
+            .subscribe({
+              complete: () => {
+                this.router.navigate(['/home']);
+              },
+              error: (error) => {
+                console.log(error);
+                this.errorMsg.set(error.error.message);
+              },
+            });
+        },
+        error: (error) => {
+          this.errorMsg.set(error);
+        },
+      });
   }
 
   private confirmarSenha(controlName1: string, controleName2: string) {

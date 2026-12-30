@@ -1,35 +1,12 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { RedirectCommand, Router, RouterLink } from '@angular/router';
-import { MatIcon } from '@angular/material/icon';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-  ɵInternalFormsSharedModule,
-} from '@angular/forms';
-import { Input } from '../../../../shared/ui/components/input/input';
-import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
+import { Router } from '@angular/router';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Auth } from '../../../../core/api/auth';
 import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
-import { UsuariosFormInputWithIcon } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-input-with-icon/usuarios-form-input-with-icon';
-import { UsuariosFormErrorMessage } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-error-message/usuarios-form-error-message';
-import { UsuariosFormInputLabel } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-input-label/usuarios-form-input-label';
-import { UsuariosFormInputField } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-input-field';
+import { InputField } from '../../../../shared/model/input-field';
 
 @Component({
-  imports: [
-    RouterLink,
-    MatIcon,
-    ReactiveFormsModule,
-    Input,
-    InvalidMessage,
-    UsuariosForm,
-    UsuariosFormInputWithIcon,
-    UsuariosFormErrorMessage,
-    UsuariosFormInputLabel,
-    UsuariosFormInputField,
-  ],
+  imports: [ReactiveFormsModule, UsuariosForm],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -64,6 +41,37 @@ export class Login {
       this.form.controls.senha.dirty
     );
   }
+
+  inputFields: InputField[] = [
+    {
+      nome: 'nome',
+      type: 'text',
+      validator: () => this.isNomeInvalido,
+      titulo: 'Nome de usuário',
+      errorMessage: `O campo 'Nome' não pode estar vazio`,
+      placeholder: 'Nome',
+      icon: 'person',
+    },
+    {
+      nome: 'senha',
+      type: 'password',
+      titulo: 'Senha',
+      validator: () => this.isSenhaInvalida,
+      errorMessage: `O campo 'Senha' não pode estar vazio`,
+      placeholder: 'Senha',
+      icon: 'lock',
+    },
+  ];
+
+  loginButton = {
+    text: 'Login',
+    valid: () => this.form.valid,
+  };
+
+  cadastrarButton = {
+    text: 'Cadastrar',
+    url: '/cadastrar',
+  };
 
   onSubmit() {
     if (this.form.valid) {
