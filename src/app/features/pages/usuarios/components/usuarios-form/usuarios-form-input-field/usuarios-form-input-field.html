@@ -1,0 +1,24 @@
+<label app-usuarios-form-input-label [for]="nome()" [titulo]="titulo()">
+  @if (icon()) {
+    <app-usuarios-form-input-with-icon [icon]="icon()!">
+      <input
+        appFormInput
+        [type]="type()"
+        [name]="nome()"
+        [id]="nome()"
+        [placeholder]="placeholder()"
+        [formControlName]="nome()"
+      />
+    </app-usuarios-form-input-with-icon>
+  } @else {
+    <input
+      appFormInput
+      [type]="type()"
+      [name]="nome()"
+      [id]="nome()"
+      [placeholder]="placeholder()"
+      [formControlName]="nome()"
+    />
+  }
+</label>
+<app-usuarios-form-error-message [validator]="validator()" [message]="errorMessage()" />

@@ -12,8 +12,10 @@ import { Input } from '../../../../shared/ui/components/input/input';
 import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
 import { Auth } from '../../../../core/api/auth';
 import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
-import { UsuariosFormInputWithIcon } from '../components/usuarios-form/usuarios-form-input-with-icon/usuarios-form-input-with-icon';
-import { UsuariosFormErrorMessage } from '../components/usuarios-form/usuarios-form-error-message/usuarios-form-error-message';
+import { UsuariosFormInputWithIcon } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-input-with-icon/usuarios-form-input-with-icon';
+import { UsuariosFormErrorMessage } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-error-message/usuarios-form-error-message';
+import { UsuariosFormInputLabel } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-input-label/usuarios-form-input-label';
+import { UsuariosFormInputField } from '../components/usuarios-form/usuarios-form-input-field/usuarios-form-input-field';
 
 @Component({
   imports: [
@@ -25,6 +27,8 @@ import { UsuariosFormErrorMessage } from '../components/usuarios-form/usuarios-f
     UsuariosForm,
     UsuariosFormInputWithIcon,
     UsuariosFormErrorMessage,
+    UsuariosFormInputLabel,
+    UsuariosFormInputField,
   ],
   selector: 'app-login',
   styleUrl: './login.css',

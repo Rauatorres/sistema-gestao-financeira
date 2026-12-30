@@ -5,47 +5,25 @@
     [formGroup]="form"
     (submit)="onSubmit()"
   >
-    <div class="input-area">
-      <label for="nome">
-        <h2 class="input-title">Nome de usuário</h2>
-        <div class="input-box">
-          <input
-            app-input
-            type="text"
-            name="senha"
-            id="nome"
-            formControlName="nome"
-            placeholder="nome"
-          />
-          <mat-icon class="input-icon">person</mat-icon>
-        </div>
-      </label>
-      <div>
-        @if (isNomeInvalido) {
-          <!-- <p class="invalid-message">O campo 'Nome' não pode estar vazio</p> -->
-          <p appInvalidMessage>O campo 'Nome' não pode estar vazio</p>
-        }
-      </div>
-    </div>
-    <div class="input-area">
-      <label for="senha">
-        <h2 class="input-title">Senha</h2>
-        <app-usuarios-form-input-with-icon [icon]="'lock'">
-          <input
-            appFormInput
-            type="password"
-            name="senha"
-            id="senha"
-            placeholder="senha"
-            formControlName="senha"
-          />
-        </app-usuarios-form-input-with-icon>
-      </label>
-      <app-usuarios-form-error-message
-        [validator]="isSenhaInvalida"
-        [message]="`O campo 'Senha' não pode estar vazio`"
-      />
-    </div>
+    <app-usuarios-form-input-field
+      [nome]="'nome'"
+      [titulo]="'Nome de usuário'"
+      [validator]="isNomeInvalido"
+      [errorMessage]="`O campo 'Nome' não pode estar vazio`"
+      [placeholder]="'Nome'"
+      icon="person"
+      [type]="'text'"
+    />
+
+    <app-usuarios-form-input-field
+      [nome]="'senha'"
+      [titulo]="'Senha'"
+      [validator]="isSenhaInvalida"
+      [errorMessage]="`O campo 'Senha' não pode estar vazio`"
+      [placeholder]="'Senha'"
+      [icon]="'lock'"
+      [type]="'password'"
+    />
 
     <div>
       <p appInvalidMessage>{{ errorMsg() }}</p>
