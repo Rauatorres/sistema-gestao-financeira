@@ -8,12 +8,13 @@ import {
   Validators,
   ɵInternalFormsSharedModule,
 } from '@angular/forms';
-import { Input } from '../../../shared/ui/components/input/input';
-import { InvalidMessage } from '../../../shared/ui/directives/invalid-message';
-import { Auth } from '../../../core/api/auth';
+import { Input } from '../../../../shared/ui/components/input/input';
+import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
+import { Auth } from '../../../../core/api/auth';
+import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
 
 @Component({
-  imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage],
+  imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage, UsuariosForm],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

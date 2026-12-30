@@ -7,10 +7,10 @@ import {
   AbstractControl,
 } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
-import { InvalidMessage } from '../../../shared/ui/directives/invalid-message';
-import { Input } from '../../../shared/ui/components/input/input';
+import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
+import { Input } from '../../../../shared/ui/components/input/input';
 import { RouterLink } from '@angular/router';
-import { CadastrarService } from '../../usuario/cadastrar-service';
+import { CadastrarService } from '../../../usuario/cadastrar-service';
 
 @Component({
   imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage],

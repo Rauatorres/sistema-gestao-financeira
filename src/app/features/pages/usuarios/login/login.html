@@ -1,6 +1,11 @@
 <section class="user-auth-form main-section">
-  <form class="login-form" [formGroup]="form" (submit)="onSubmit()">
-    <h1 class="form-title">Bem vindo ao seu app de gestão financeira</h1>
+  <form
+    app-usuarios-form
+    titulo="Bem vindo ao seu app de gestão financeira"
+    [formGroup]="form"
+    (submit)="onSubmit()"
+  >
+    <!-- <h1 class="form-title">Bem vindo ao seu app de gestão financeira</h1> -->
     <div class="input-area">
       <label for="nome">
         <h2 class="input-title">Nome de usuário</h2>
@@ -28,7 +33,8 @@
         <h2 class="input-title">Senha</h2>
         <div class="input-box">
           <input
-            app-input
+            /* app-input */
+            appFormInput
             type="password"
             name="senha"
             id="senha"

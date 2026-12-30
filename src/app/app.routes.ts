@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
 import { Home } from './features/pages/home/home';
 import { routes as homeRoutes } from './features/pages/home/home.routes';
-import { Login } from './features/pages/login/login';
-import { Cadastrar } from './features/pages/cadastrar/cadastrar';
+import { Login } from './features/pages/usuarios/login/login';
+import { Cadastrar } from './features/pages/usuarios/cadastrar/cadastrar';
 import { isUsuarioLogadoGuard } from './core/auth/is-usuario-logado-guard';
 
 export const routes: Routes = [
