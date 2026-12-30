@@ -12,9 +12,18 @@ import { Input } from '../../../../shared/ui/components/input/input';
 import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
 import { Auth } from '../../../../core/api/auth';
 import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
+import { UsuariosFormInputWithIcon } from '../components/usuarios-form/usuarios-form-input-with-icon/usuarios-form-input-with-icon';
 
 @Component({
-  imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage, UsuariosForm],
+  imports: [
+    RouterLink,
+    MatIcon,
+    ReactiveFormsModule,
+    Input,
+    InvalidMessage,
+    UsuariosForm,
+    UsuariosFormInputWithIcon,
+  ],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
