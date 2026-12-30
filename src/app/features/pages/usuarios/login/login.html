@@ -41,11 +41,10 @@
           />
         </app-usuarios-form-input-with-icon>
       </label>
-      <div>
-        @if (isSenhaInvalida) {
-          <p appInvalidMessage>O campo 'Senha' não pode estar vazio</p>
-        }
-      </div>
+      <app-usuarios-form-error-message
+        [validator]="isSenhaInvalida"
+        [message]="`O campo 'Senha' não pode estar vazio`"
+      />
     </div>
 
     <div>
