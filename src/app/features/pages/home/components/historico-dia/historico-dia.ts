@@ -15,6 +15,6 @@ export class HistoricoDia {
   operacoes = inject(Operacoes);
 
   get registros() {
-    return this.historicoDiaService.operacoes();
+    return this.historicoDiaService.operacoesDeHoje();
   }
 }

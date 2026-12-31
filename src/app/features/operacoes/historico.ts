@@ -39,16 +39,18 @@ export class Historico {
   }
 
   remover(operacaoId: number) {
-    const subscription = this.api.delete<OperacaoDeletarResponseDto>('/' + operacaoId).subscribe({
-      next: (res) => {
-        this.registros.update((registrosAntigo) =>
-          registrosAntigo.filter((registro) => registro.id != res.operacaoId),
-        );
-      },
-      error: (err) => {
-        alert(err.message);
-      },
-    });
+    const subscription = this.api
+      .delete<OperacaoDeletarResponseDto>('/operacao/' + operacaoId)
+      .subscribe({
+        next: (res) => {
+          this.registros.update((registrosAntigo) =>
+            registrosAntigo.filter((registro) => registro.id != res.operacaoId),
+          );
+        },
+        error: (err) => {
+          alert(err.message + ' ' + err.error.message);
+        },
+      });
 
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
   }
@@ -68,5 +70,7 @@ export class Historico {
           alert(err.message);
         },
       });
+
+    this.destroyRef.onDestroy(() => subscription.unsubscribe());
   }
 }

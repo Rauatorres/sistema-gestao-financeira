@@ -16,19 +16,21 @@ export class HistoricoDia {
   // private registrosHistorico = inject(RegistrosHistorico);
   private historico = inject(Historico);
 
-  operacoes = signal<Operacao[]>([]);
+  operacoesDeHoje = signal<Operacao[]>([]);
 
   constructor() {
     effect(() => {
+      // console.log('testando criação de historico');
       const hojeDate = new Date();
       const hoje = `${hojeDate.getFullYear()}-${hojeDate.getMonth()}-${hojeDate.getDate()}`;
 
+      this.operacoesDeHoje.set([]);
       for (let registro of this.historico.registros()) {
         const dataRegistroDate = new Date(registro.data!);
         const dataRegistro = `${dataRegistroDate.getFullYear()}-${dataRegistroDate.getMonth()}-${dataRegistroDate.getDate()}`;
 
         if (hoje == dataRegistro) {
-          this.operacoes.update((operacoesExistentes) => [...operacoesExistentes, registro]);
+          this.operacoesDeHoje.update((operacoesExistentes) => [...operacoesExistentes, registro]);
         }
       }
     });
