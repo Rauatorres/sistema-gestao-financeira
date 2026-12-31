@@ -31,7 +31,8 @@ export class Historico {
         this.registros.update((registrosAntigo) => [...registrosAntigo, res.operacao]);
       },
       error: (error) => {
-        alert(error.message);
+        // alert(error.message);
+        alert(error.error.message);
       },
     });
 
@@ -48,7 +49,8 @@ export class Historico {
           );
         },
         error: (err) => {
-          alert(err.message + ' ' + err.error.message);
+          // alert(err.message + ' ' + err.error.message);
+          alert(err.error.message);
         },
       });
 
@@ -67,7 +69,7 @@ export class Historico {
           );
         },
         error: (err) => {
-          alert(err.message);
+          alert(err.error.message);
         },
       });
 

@@ -7,11 +7,11 @@ type BotaoAcao = {
 
 @Component({
   imports: [],
-  selector: 'app-historico-dia-registro-action-area',
-  styleUrl: './historico-dia-registro-action-area.css',
-  templateUrl: './historico-dia-registro-action-area.html',
+  selector: 'app-historico-registro-actions',
+  styleUrl: './historico-registro-actions.css',
+  templateUrl: './historico-registro-actions.html',
 })
-export class HistoricoDiaRegistroActionArea {
+export class HistoricoRegistroActions {
   modo = input.required<'visualizar' | 'editar'>();
   mudarModo = output();
   mandarAcao = output<'salvar' | 'excluir'>();

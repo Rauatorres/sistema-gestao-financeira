@@ -1,20 +1,34 @@
-import { Component, inject, signal } from '@angular/core';
-import { HistoricoDia as HistoricoDiaService } from '../../../../operacoes/historico-dia';
-import { HistoricoDiaRegistro } from './historico-dia-registro/historico-dia-registro';
+import { Component, effect, inject, signal } from '@angular/core';
 import { Operacao } from '../../../../../shared/model/operacao';
-import { Operacoes } from '../../../../operacoes/operacoes';
+import { Historico } from '../../../../operacoes/historico';
+import { HistoricoRegistro } from '../historico-registro/historico-registro';
+import { ExtractTimeFromDateStringPipe } from '../../../../../shared/pipes/extract-time-from-date-string-pipe';
 
 @Component({
-  imports: [HistoricoDiaRegistro],
+  imports: [HistoricoRegistro, ExtractTimeFromDateStringPipe],
   selector: 'div[app-historico-dia]',
   styleUrl: './historico-dia.css',
   templateUrl: './historico-dia.html',
 })
 export class HistoricoDia {
-  historicoDiaService = inject(HistoricoDiaService);
-  operacoes = inject(Operacoes);
+  private historico = inject(Historico);
 
-  get registros() {
-    return this.historicoDiaService.operacoesDeHoje();
+  operacoesDeHoje = signal<Operacao[]>([]);
+
+  constructor() {
+    effect(() => {
+      const hojeDate = new Date();
+      const hoje = `${hojeDate.getFullYear()}-${hojeDate.getMonth()}-${hojeDate.getDate()}`;
+
+      this.operacoesDeHoje.set([]);
+      for (let registro of this.historico.registros()) {
+        const dataRegistroDate = new Date(registro.data!);
+        const dataRegistro = `${dataRegistroDate.getFullYear()}-${dataRegistroDate.getMonth()}-${dataRegistroDate.getDate()}`;
+
+        if (hoje == dataRegistro) {
+          this.operacoesDeHoje.update((operacoesExistentes) => [...operacoesExistentes, registro]);
+        }
+      }
+    });
   }
 }

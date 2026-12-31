@@ -1,0 +1,33 @@
+<div>
+  <div>
+    <h3>{{ registro().titulo }}</h3>
+    <div>
+      <span
+        ><span>+</span><span>R$ {{ registro().valor }}</span></span
+      >
+      <span>{{ data() }}</span>
+    </div>
+  </div>
+  <span (click)="mudarExibicao()"
+    ><mat-icon>{{ isHidden() ? 'arrow_drop_up' : 'arrow_drop_down' }}</mat-icon></span
+  >
+</div>
+
+<div [class.hidden]="isHidden()">
+  <div>
+    <h3>Título</h3>
+    @if (modo() == 'visualizar') {
+      <p>{{ registro().titulo }}</p>
+    } @else {
+      <input type="text" #editarTitulo [value]="registro().titulo" />
+      <h3>Valor</h3>
+      <input type="number" #editarValor [value]="registro().valor" />
+    }
+  </div>
+
+  <app-historico-registro-actions
+    [modo]="modo()"
+    (mudarModo)="mudarModo()"
+    (mandarAcao)="executarAcao($event)"
+  />
+</div>

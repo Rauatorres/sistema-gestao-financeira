@@ -3,11 +3,12 @@
   <h3 class="titulo-tab nome">Título</h3>
 </div> -->
 <ul class="lista-de-registros">
-  @for (registro of registros; track registro.id) {
+  @for (registro of operacoesDeHoje(); track registro.id) {
     <li
-      [registro]="registro"
-      (onDeletar)="operacoes.reverter($event)"
-      app-historico-dia-registro
+      app-historico-registro
+      [registro]="{ id: registro.id, titulo: registro.titulo, valor: registro.valor }"
+      /* (onDeletar)="operacoes.reverter($event)" */
+      [data]="'às ' + (registro.data! | extractTimeFromDateString)"
     ></li>
   }
 </ul>
