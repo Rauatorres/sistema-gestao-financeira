@@ -6,10 +6,7 @@ import {
   ReactiveFormsModule,
   AbstractControl,
 } from '@angular/forms';
-import { MatIcon } from '@angular/material/icon';
-import { InvalidMessage } from '../../../../shared/ui/directives/invalid-message';
-import { Input } from '../../../../shared/ui/components/input/input';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { CadastrarService } from '../../../usuario/cadastrar-service';
 import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
 import { Auth } from '../../../../core/api/auth';
@@ -17,7 +14,7 @@ import { InputField } from '../../../../shared/model/input-field';
 import { InputFieldGroup } from '../../../../shared/model/input-field-group';
 
 @Component({
-  imports: [RouterLink, MatIcon, ReactiveFormsModule, Input, InvalidMessage, UsuariosForm],
+  imports: [ReactiveFormsModule, UsuariosForm],
   selector: 'app-cadastrar',
   styleUrl: './cadastrar.css',
   templateUrl: './cadastrar.html',
@@ -144,27 +141,15 @@ export class Cadastrar {
       });
   }
 
-  // private confirmarSenha(controlName1: string, controleName2: string) {
-  //   return (control: AbstractControl) => {
-  //     if (control.get(controlName1)?.value == control.get(controleName2)?.value) {
-  //       return null;
-  //     } else {
-  //       return { confirmarSenhaIsValid: true };
-  //     }
-  //   };
-  // }
-
   private confirmarSenha(controlName1: string, controleName2: string) {
     return (control: AbstractControl) => {
       const senha = control.get(controlName1)?.value;
       const confirmarSenha = control.get(controleName2)?.value;
 
-      // Não compara enquanto algum dos campos estiver vazio
       if (!senha || !confirmarSenha) {
         return null;
       }
 
-      // Só retorna erro quando as senhas forem diferentes
       return senha === confirmarSenha ? null : { confirmarSenhaIsValid: true };
     };
   }

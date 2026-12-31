@@ -10,13 +10,5 @@ export class CadastrarService {
 
   cadastrar(nome: string, senha: string) {
     return this.http.post<{ message: string }>(this.url + '/usuario/cadastrar', { nome, senha });
-    // .subscribe({
-    //   error: (err) => {
-    //     console.log(err);
-    //   },
-    //   next: (res) => {
-    //     console.log(res.message);
-    //   },
-    // });
   }
 }

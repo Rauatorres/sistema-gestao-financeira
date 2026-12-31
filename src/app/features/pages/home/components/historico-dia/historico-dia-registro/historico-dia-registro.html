@@ -1,16 +1,36 @@
-<span class="area-valor-operacao" [class.negativo]="registro().valor < 0">
+<div>
+  <div>
+    <h3>{{ registro().titulo }}</h3>
+    <div>
+      <span
+        ><span>+</span><span>R$ {{ registro().valor }}</span></span
+      >
+      <span>às {{ horario }}</span>
+    </div>
+  </div>
+  <span><mat-icon>arrow_drop_down</mat-icon></span>
+</div>
+
+<div>
+  <h3>Título</h3>
+  <p>{{ registro().titulo }}</p>
+</div>
+
+<div>
+  <button>Editar</button>
+  <button>Excluir</button>
+</div>
+
+<!-- <span class="area-valor-operacao" [class.negativo]="registro().valor < 0">
   <span>R$</span>
   <span>{{ registro().valor | valorOperacao }}</span>
 </span>
 <span class="titulo-operacao-area">
   @if (tituloModoEditar()) {
-    <input
-      class="titulo-input"
-      type="text"
-      (blur)="salvarTitulo()"
-      #editarTitulo
-      [value]="registro().titulo"
-    />
+    <input class="titulo-input" type="text" #editarTitulo [value]="registro().titulo" />
+    <input type="number" #editarValor />
+    <button>Salvar</button>
+    <button>Cancelar</button>
   } @else {
     <span
       class="titulo-operacao"
@@ -27,4 +47,4 @@
 </span>
 <span class="area-botao-deletar">
   <button type="button" (click)="deletar()" app-botao-deletar></button>
-</span>
+</span> -->

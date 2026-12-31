@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   ElementRef,
   inject,
   input,
@@ -12,11 +13,12 @@ import { Operacao } from '../../../../../../shared/model/operacao';
 import { BotaoDeletar } from '../../../../../../shared/ui/components/botao-deletar/botao-deletar';
 import { ValorOperacaoPipe } from '../../../../../../shared/pipes/valor-operacao-pipe';
 import { HistoricoDia } from '../../../../../operacoes/historico-dia';
-import { MatIcon } from '@angular/material/icon';
+import { MatIcon, MatIconModule } from '@angular/material/icon';
+import { Historico } from '../../../../../operacoes/historico';
 // import { OperadorSaldo } from '../../../../../operacoes/operador-saldo';
 
 @Component({
-  imports: [BotaoDeletar, ValorOperacaoPipe, MatIcon],
+  imports: [BotaoDeletar, ValorOperacaoPipe, MatIconModule],
   selector: 'li[app-historico-dia-registro]',
   styleUrl: './historico-dia-registro.css',
   templateUrl: './historico-dia-registro.html',
@@ -29,15 +31,24 @@ export class HistoricoDiaRegistro {
   onDeletar = output<Operacao>();
   tituloModoEditar = signal(false);
   editarTituloInputElement = viewChild<ElementRef<HTMLInputElement>>('editarTitulo');
+  historicoService = inject(Historico);
   historicoDiaService = inject(HistoricoDia);
   isTituloOperacaoHover = signal(false);
+
+  private registroDataString = computed(() => this.registro().data);
+
+  get horario() {
+    const data = new Date(this.registroDataString()!);
+    return `${data.getHours()}:${data.getMinutes()}`;
+  }
 
   deletar() {
     const confirmarDeletar = confirm(
       "Você realmente deseja excluir a operação '" + this.registro().titulo + ' ?',
     );
     if (confirmarDeletar) {
-      this.onDeletar.emit(this.registro());
+      // this.onDeletar.emit(this.registro());
+      this.historicoService.remover(this.registro().id);
     }
   }
 
@@ -47,11 +58,11 @@ export class HistoricoDiaRegistro {
       this.editarTituloInputElement()?.nativeElement.focus();
     });
   }
+
   salvarTitulo() {
     this.tituloModoEditar.set(false);
-    this.historicoDiaService.atualizar(
-      this.registro().id,
-      this.editarTituloInputElement()?.nativeElement.value!,
-    );
+    this.historicoService.atualizar(this.registro().id, {
+      titulo: this.editarTituloInputElement()?.nativeElement.value!,
+    });
   }
 }

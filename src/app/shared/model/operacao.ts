@@ -1,5 +1,5 @@
 export interface Operacao {
-  id: string;
+  id: number;
   valor: number;
   titulo: string;
   data?: string;
