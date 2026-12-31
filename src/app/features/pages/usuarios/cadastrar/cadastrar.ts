@@ -64,10 +64,11 @@ export class Cadastrar {
   }
 
   get isConfirmarSenhaInvalido() {
+    const senhaGroup = this.form.controls.senhaGroup;
+    const confirmarSenha = senhaGroup.controls.confirmarSenha;
+
     return (
-      this.form.controls.senhaGroup.invalid &&
-      this.form.controls.senhaGroup.controls.senha.dirty &&
-      this.form.controls.senhaGroup.controls.confirmarSenha.dirty
+      confirmarSenha.dirty && confirmarSenha.touched && senhaGroup.hasError('confirmarSenhaIsValid')
     );
   }
 
@@ -88,7 +89,7 @@ export class Cadastrar {
           type: 'password',
           titulo: 'Senha',
           validator: () => this.isSenhaInvalida,
-          errorMessage: `O campo 'Senha' não pode estar vazio`,
+          errorMessage: `O campo 'Senha' tem que ter mais do que 6 caracteres`,
           placeholder: 'Senha',
         },
         {
@@ -121,7 +122,7 @@ export class Cadastrar {
       )
       .subscribe({
         next: (res) => {
-          alert(res);
+          alert(res.message);
           this.auth
             .login(
               this.form.controls.nome.value!,
@@ -138,18 +139,33 @@ export class Cadastrar {
             });
         },
         error: (error) => {
-          this.errorMsg.set(error);
+          this.errorMsg.set(error.error.message);
         },
       });
   }
 
+  // private confirmarSenha(controlName1: string, controleName2: string) {
+  //   return (control: AbstractControl) => {
+  //     if (control.get(controlName1)?.value == control.get(controleName2)?.value) {
+  //       return null;
+  //     } else {
+  //       return { confirmarSenhaIsValid: true };
+  //     }
+  //   };
+  // }
+
   private confirmarSenha(controlName1: string, controleName2: string) {
     return (control: AbstractControl) => {
-      if (control.get(controlName1)?.value == control.get(controleName2)?.value) {
+      const senha = control.get(controlName1)?.value;
+      const confirmarSenha = control.get(controleName2)?.value;
+
+      // Não compara enquanto algum dos campos estiver vazio
+      if (!senha || !confirmarSenha) {
         return null;
-      } else {
-        return { confirmarSenhaIsValid: true };
       }
+
+      // Só retorna erro quando as senhas forem diferentes
+      return senha === confirmarSenha ? null : { confirmarSenhaIsValid: true };
     };
   }
 }
