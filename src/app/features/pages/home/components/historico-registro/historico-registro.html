@@ -9,7 +9,7 @@
     </div>
   </div>
   <span (click)="mudarExibicao()"
-    ><mat-icon>{{ isHidden() ? 'arrow_drop_up' : 'arrow_drop_down' }}</mat-icon></span
+    ><mat-icon>{{ isHidden() ? 'arrow_drop_down' : 'arrow_drop_up' }}</mat-icon></span
   >
 </div>
 
@@ -19,9 +19,9 @@
     @if (modo() == 'visualizar') {
       <p>{{ registro().titulo }}</p>
     } @else {
-      <input type="text" #editarTitulo [value]="registro().titulo" />
+      <input type="text" #editarTitulo [placeholder]="'valor atual:' + registro().titulo" />
       <h3>Valor</h3>
-      <input type="number" #editarValor [value]="registro().valor" />
+      <input type="number" #editarValor [placeholder]="'valor atual:' + registro().valor" />
     }
   </div>
 

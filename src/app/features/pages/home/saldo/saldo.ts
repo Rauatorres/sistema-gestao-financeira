@@ -6,9 +6,10 @@ import { HistoricoDia } from '../components/historico-dia/historico-dia';
 import { Operacoes } from '../../../operacoes/operacoes';
 import { OperacaoButton } from '../../../../shared/ui/components/operacao-button/operacao-button';
 import { Input } from '../../../../shared/ui/components/input/input';
+import { DateToStringPipe } from '../../../../shared/pipes/date-to-string-pipe';
 
 @Component({
-  imports: [SaldoCard, FormsModule, HistoricoDia, OperacaoButton, Input],
+  imports: [SaldoCard, FormsModule, HistoricoDia, OperacaoButton, Input, DateToStringPipe],
   selector: 'app-saldo',
   styleUrl: './saldo.css',
   templateUrl: './saldo.html',
@@ -21,6 +22,8 @@ export class Saldo {
     valor: 0,
     titulo: '',
   };
+
+  date = new Date();
 
   get total() {
     return this.operadorSaldoService.saldo();

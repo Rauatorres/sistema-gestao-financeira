@@ -8,7 +8,6 @@ export class ExtractTimeFromDateStringPipe implements PipeTransform {
     const date = new Date(value);
     const hour = date.getHours();
     const minutes = date.getMinutes();
-    console.log(value);
     return `${hour}:${minutes}`;
   }
 }

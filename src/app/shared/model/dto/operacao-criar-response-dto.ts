@@ -1,4 +1,4 @@
-import { Operacao } from './operacao';
+import { Operacao } from '../operacao';
 
 export interface OperacaoCriarResponseDto {
   message: string;

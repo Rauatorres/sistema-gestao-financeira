@@ -40,7 +40,6 @@ export class HistoricoRegistroActions {
           botao1: {
             texto: 'Salvar',
             action: () => {
-              this.mudarModo.emit();
               this.mandarAcao.emit('salvar');
             },
           },

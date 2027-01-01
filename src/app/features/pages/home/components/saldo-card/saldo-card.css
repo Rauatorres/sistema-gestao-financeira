@@ -8,7 +8,7 @@
 
   background-color: var(--main-card-bg-color);
   border-radius: 0.5rem;
-  color: white;
+  /* color: white; */
   padding: 1.5rem 1.7rem;
 
   @media (min-width: 468px) {

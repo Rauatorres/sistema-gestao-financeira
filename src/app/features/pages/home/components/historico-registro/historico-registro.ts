@@ -48,18 +48,23 @@ export class HistoricoRegistro {
     const titulo = this.editarTituloInputElement()?.nativeElement.value!;
     const valor = this.editarValorInputElement()?.nativeElement.value!;
 
-    const confirmarSalvar = confirm(
-      `
-        Confirmar alterações:  
-        ${titulo != '' ? `novo título: ${titulo}` : ''}
-        ${valor != '' ? `novo valor: ${valor}` : ''}
-        `,
-    );
-    if (confirmarSalvar) {
-      this.historicoService.atualizar(this.registro().id, {
-        titulo: titulo != '' ? titulo : undefined,
-        valor: valor != '' ? valor : undefined,
-      });
+    if (titulo != '' || valor != '') {
+      const confirmarSalvar = confirm(
+        `
+          Confirmar alterações:  
+          ${titulo != '' ? `novo título: ${titulo}` : ''}
+          ${valor != '' ? `novo valor: ${valor}` : ''}
+          `,
+      );
+      if (confirmarSalvar) {
+        this.historicoService.atualizar(this.registro().id, {
+          titulo: titulo != '' ? titulo : undefined,
+          valor: valor != '' ? valor : undefined,
+        });
+        this.modo.set('visualizar');
+      }
+    } else {
+      this.modo.set('visualizar');
     }
   }
 

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { Configs } from './configs';
-import { LoginResponseDTO } from '../../shared/model/login-response-dto';
+import { LoginResponseDTO } from '../../shared/model/dto/login-response-dto';
 import { catchError, tap } from 'rxjs';
 import { Unsubscriber } from '../../shared/utils/unsubscriber';
 import { Usuario } from '../../shared/model/usuario';

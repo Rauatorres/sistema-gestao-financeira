@@ -1,21 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { Input } from '../../../../shared/ui/components/input/input';
-import { RegistrosHistorico } from '../../../operacoes/registros-historico';
+import { Historico as RegistrosHistorico } from '../../../operacoes/historico';
 import { DateToStringPipe } from '../../../../shared/pipes/date-to-string-pipe';
 import { FormsModule } from '@angular/forms';
 import { ValorOperacaoPipe } from '../../../../shared/pipes/valor-operacao-pipe';
 import stringToDateUtil from '../../../../shared/utils/stringToDate';
+import { HistoricoRegistro } from '../components/historico-registro/historico-registro';
+import formatWithLeadingZero from '../../../../shared/utils/formatWithLeadingZero';
 
 @Component({
-  imports: [MatIcon, Input, DateToStringPipe, FormsModule, ValorOperacaoPipe],
+  imports: [MatIcon, Input, DateToStringPipe, FormsModule, ValorOperacaoPipe, HistoricoRegistro],
   selector: 'app-historico',
   styleUrl: './historico.css',
   templateUrl: './historico.html',
 })
 export class Historico {
   private registrosHistoricoService = inject(RegistrosHistorico);
-  registros = this.registrosHistoricoService.registros();
+  registros = computed(() => this.registrosHistoricoService.registros());
   private date = new Date();
   dataSelecionada = signal({
     dia: '',
@@ -33,9 +35,20 @@ export class Historico {
     return stringToDateUtil(string);
   }
 
+  formatRegistroDateTime(dateString: string) {
+    const date = new Date(dateString);
+
+    return `${formatWithLeadingZero(date.getDate())}/${formatWithLeadingZero(date.getMonth() + 1)}/${date.getFullYear()} às ${formatWithLeadingZero(date.getHours())}:${formatWithLeadingZero(date.getMinutes())}`;
+  }
+
+  mostrarRegistros() {
+    console.log(this.registrosFiltrados());
+    console.log(this.registros());
+  }
+
   get registrosFiltrados() {
     return computed(() =>
-      this.registros.filter((registro) => {
+      this.registros().filter((registro) => {
         const data = new Date(registro.data!);
 
         if (this.dataSelecionada().ano != '' && this.dataSelecionada().ano != null) {

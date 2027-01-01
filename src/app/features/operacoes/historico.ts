@@ -3,9 +3,9 @@ import { Api } from '../../core/api/api';
 import { Operacao } from '../../shared/model/operacao';
 import { Unsubscriber } from '../../shared/utils/unsubscriber';
 import { OperacaoAdicionar } from '../../shared/model/operacao-adicionar';
-import { OperacaoCriarResponseDto } from '../../shared/model/operacao-criar-response-dto';
-import { OperacaoDeletarResponseDto } from '../../shared/model/operacao-deletar-response-dto';
-import { OperacaoEditarResponseDto } from '../../shared/model/operacao-editar-response-dto';
+import { OperacaoCriarResponseDto } from '../../shared/model/dto/operacao-criar-response-dto';
+import { OperacaoDeletarResponseDto } from '../../shared/model/dto/operacao-deletar-response-dto';
+import { OperacaoEditarResponseDto } from '../../shared/model/dto/operacao-editar-response-dto';
 
 @Service()
 export class Historico {

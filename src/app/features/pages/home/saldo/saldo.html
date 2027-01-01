@@ -47,6 +47,9 @@
 </section>
 
 <section>
-  <h2 class="title section-title">Histórico do dia</h2>
+  <div>
+    <h2 class="title section-title">Histórico do dia</h2>
+    <p>{{ date | dateToString }}</p>
+  </div>
   <div app-historico-dia></div>
 </section>
