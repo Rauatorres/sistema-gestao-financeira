@@ -3,6 +3,9 @@ import { Viewport } from '../../../core/viewport/viewport';
 
 @Directive({
   selector: 'p[appInvalidMessage]',
+  host: {
+    '[class]': "'danger-msg'",
+  },
 })
 export class InvalidMessage {
   private elementRef = inject(ElementRef);
@@ -10,8 +13,8 @@ export class InvalidMessage {
 
   constructor() {
     const element = this.elementRef.nativeElement;
-    element.style.color = 'var(--error-msg-text-color)';
     element.style.fontWeight = '600';
+    // element.class = 'danger-msg';
 
     effect(() => {
       element.style.fontSize =

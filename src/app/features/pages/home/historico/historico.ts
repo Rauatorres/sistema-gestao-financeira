@@ -1,16 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
-import { Input } from '../../../../shared/ui/components/input/input';
 import { Historico as RegistrosHistorico } from '../../../operacoes/historico';
-import { DateToStringPipe } from '../../../../shared/pipes/date-to-string-pipe';
 import { FormsModule } from '@angular/forms';
-import { ValorOperacaoPipe } from '../../../../shared/pipes/valor-operacao-pipe';
 import stringToDateUtil from '../../../../shared/utils/stringToDate';
 import { HistoricoRegistro } from '../components/historico-registro/historico-registro';
 import formatWithLeadingZero from '../../../../shared/utils/formatWithLeadingZero';
 
 @Component({
-  imports: [MatIcon, Input, DateToStringPipe, FormsModule, ValorOperacaoPipe, HistoricoRegistro],
+  imports: [FormsModule, HistoricoRegistro],
   selector: 'app-historico',
   styleUrl: './historico.css',
   templateUrl: './historico.html',
@@ -29,7 +25,6 @@ export class Historico {
     mes: (this.date.getMonth() + 1).toString(),
     ano: this.date.getFullYear().toString(),
   };
-  // filtro = signal<'tudo' | 'dia' | 'mes'>('tudo');
 
   stringToDate(string: string) {
     return stringToDateUtil(string);
@@ -110,8 +105,4 @@ export class Historico {
 
     this.dataSelecionada.update((current) => ({ ...current, mes: valor }));
   }
-
-  // filtrar(valor: 'tudo' | 'dia' | 'mes') {
-  //   this.filtro.set(valor);
-  // }
 }

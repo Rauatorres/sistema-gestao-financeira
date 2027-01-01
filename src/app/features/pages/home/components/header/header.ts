@@ -10,6 +10,9 @@ import { Auth } from '../../../../../core/api/auth';
   selector: 'header[app-header]',
   styleUrl: './header.css',
   templateUrl: './header.html',
+  host: {
+    '[class]': "'color-scheme-menu'",
+  },
 })
 export class Header {
   viewport = inject(Viewport);

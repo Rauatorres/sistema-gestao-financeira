@@ -1,4 +1,4 @@
-:host {
+/* :host {
   display: flex;
   width: fit-content;
   gap: 1.3rem;
@@ -6,4 +6,4 @@
   @media (min-width: 1025px) {
     flex-direction: column;
   }
-}
+} */

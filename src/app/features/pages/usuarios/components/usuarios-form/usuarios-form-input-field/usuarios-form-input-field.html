@@ -2,7 +2,7 @@
   @if (field().icon) {
     <app-usuarios-form-input-with-icon [icon]="field().icon!">
       <input
-        appFormInput
+        class="input-bright"
         [type]="field().type"
         [name]="field().nome"
         [id]="field().nome"
@@ -12,7 +12,7 @@
     </app-usuarios-form-input-with-icon>
   } @else {
     <input
-      appFormInput
+      class="input-bright"
       [type]="field().type"
       [name]="field().nome"
       [id]="field().nome"

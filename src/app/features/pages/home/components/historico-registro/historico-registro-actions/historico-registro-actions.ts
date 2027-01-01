@@ -16,6 +16,14 @@ export class HistoricoRegistroActions {
   mudarModo = output();
   mandarAcao = output<'salvar' | 'excluir'>();
 
+  get estiloBotao2() {
+    if (this.modo() == 'visualizar') {
+      return 'negative-button';
+    } else {
+      return 'negative-button-outline';
+    }
+  }
+
   get conteudo(): { botoes: { botao1: BotaoAcao; botao2: BotaoAcao } } {
     if (this.modo() == 'visualizar') {
       return {

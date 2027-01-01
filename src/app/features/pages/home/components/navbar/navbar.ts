@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Viewport } from '../../../../../core/viewport/viewport';
 import { MatIcon } from '@angular/material/icon';
 import { Navlink } from './navlink/navlink';
 
 @Component({
-  imports: [Navlink],
+  imports: [Navlink, RouterLink, RouterLinkActive],
   selector: 'nav[app-navbar]',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',

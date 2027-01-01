@@ -1,5 +1,19 @@
-<app-navlink url="/home/saldo" name="Saldo" icon="paid" />
-<app-navlink url="/home/historico" name="Histórico" icon="history" />
+<a
+  app-navlink
+  [routerLink]="'/home/saldo'"
+  routerLinkActive
+  [routerLinkActiveOptions]="{ exact: true }"
+  name="Saldo"
+  icon="paid"
+></a>
+<a
+  app-navlink
+  [routerLink]="'/home/historico'"
+  routerLinkActive
+  [routerLinkActiveOptions]="{ exact: true }"
+  name="Histórico"
+  icon="history"
+></a>
 @if (isViewportWidthLarge()) {
-  <app-navlink url="" name="Logout" icon="logout" />
+  <a app-navlink routerLink="/" name="Logout" icon="logout"></a>
 }

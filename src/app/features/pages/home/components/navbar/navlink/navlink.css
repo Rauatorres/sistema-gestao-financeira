@@ -1,4 +1,14 @@
-a {
+@media (min-width: 1024px) {
+  :host.normal-button {
+    background-color: white;
+    color: black;
+  }
+  :host.secondary-button {
+    background-color: black;
+    color: white;
+  }
+}
+/* a {
   display: block;
   color: black;
   text-decoration: none;
@@ -34,11 +44,6 @@ a {
   align-items: center;
 }
 
-.active {
-  background-color: var(--navlink-bg-color-active);
-  color: white;
-}
-
 @media (min-width: 768px) {
   a {
     font-size: 0.8rem;
@@ -59,4 +64,4 @@ a {
   .active:hover {
     background-color: var(--navlink-bg-color-active);
   }
-}
+} */

@@ -2,10 +2,18 @@
   <div>
     <h3>{{ registro().titulo }}</h3>
     <div>
+      <span class="data">{{ data() }}</span>
       <span
-        ><span>+</span><span>R$ {{ registro().valor }}</span></span
+        ><span class="valor" [class.negative]="registro().valor < 0">
+          @if (registro().valor > 0) {
+            + R$
+            {{ registro().valor | number: '2.2-2' : 'pt-BR' }}
+          } @else {
+            - R$
+            {{ -registro().valor | number: '2.2-2' : 'pt-BR' }}
+          }
+        </span></span
       >
-      <span>{{ data() }}</span>
     </div>
   </div>
   <span (click)="mudarExibicao()"
@@ -19,9 +27,19 @@
     @if (modo() == 'visualizar') {
       <p>{{ registro().titulo }}</p>
     } @else {
-      <input type="text" #editarTitulo [placeholder]="'valor atual:' + registro().titulo" />
+      <input
+        class="input-dark"
+        type="text"
+        #editarTitulo
+        [placeholder]="'valor atual:' + registro().titulo"
+      />
       <h3>Valor</h3>
-      <input type="number" #editarValor [placeholder]="'valor atual:' + registro().valor" />
+      <input
+        class="input-dark"
+        type="number"
+        #editarValor
+        [placeholder]="'valor atual:' + registro().valor"
+      />
     }
   </div>
 

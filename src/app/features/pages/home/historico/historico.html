@@ -6,42 +6,39 @@
       <label for="dia">
         <p class="input-title">Dia</p>
         <input
-          class="selecionar-data-input"
+          class="input-bright"
           id="dia"
           (input)="aoDigitarDia($event)"
           type="number"
           max="31"
           min="1"
           name="dia"
-          app-input
           [placeholder]="placeholder.dia"
         />
       </label>
       <label for="mes">
         <p class="input-title">Mês</p>
         <input
-          class="selecionar-data-input"
+          class="input-bright"
           id="mes"
           (input)="aoDigitarMes($event)"
           type="number"
           max="12"
           min="1"
           name="mes"
-          app-input
           [placeholder]="placeholder.mes"
         />
       </label>
       <label for="ano">
         <p class="input-title">Ano</p>
         <input
-          class="selecionar-data-input ano"
+          class="input-bright"
           [(ngModel)]="dataSelecionada().ano"
           /* (ngModelChange)="aoDigitarAno($event)" */
           id="anoano"
           name="ano"
           type="number"
           min="2026"
-          app-input
           [placeholder]="placeholder.ano"
         />
       </label>
@@ -56,19 +53,8 @@
           app-historico-registro
           [registro]="registro"
           [data]="formatRegistroDateTime(registro.data!)"
-        >
-          <!-- <span class="celula-tabela-historico" [class.negativo]="registro.valor < 0">{{
-            registro.valor | valorOperacao
-          }}</span>
-          <span class="celula-tabela-historico titulo-do-registro">{{ registro.titulo }}</span>
-          <span class="celula-tabela-historico data-do-registro">{{
-            stringToDate(registro.data!) | dateToString
-          }}</span> -->
-        </li>
+        ></li>
       }
     </ul>
   </div>
-  <button class="mostrar-mais-button">
-    Mostrar mais <mat-icon class="icon">arrow_drop_down</mat-icon>
-  </button>
 </section>

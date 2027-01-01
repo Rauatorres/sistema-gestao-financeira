@@ -1,6 +1,16 @@
-:host {
+/* :host {
   background-color: black;
   color: white;
+} */
+
+.data {
+  color: var(--weak-text-color-dark);
+}
+.valor {
+  color: var(--positive-text-color);
+}
+.valor.negative {
+  color: var(--negative-text-color-dark);
 }
 
 .hidden {

@@ -12,9 +12,10 @@ import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
 import { Auth } from '../../../../core/api/auth';
 import { InputField } from '../../../../shared/model/input-field';
 import { InputFieldGroup } from '../../../../shared/model/input-field-group';
+import { Footer } from '../components/footer/footer';
 
 @Component({
-  imports: [ReactiveFormsModule, UsuariosForm],
+  imports: [ReactiveFormsModule, UsuariosForm, Footer],
   selector: 'app-cadastrar',
   styleUrl: './cadastrar.css',
   templateUrl: './cadastrar.html',

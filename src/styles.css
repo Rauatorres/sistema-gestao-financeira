@@ -1,13 +1,87 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
-  --bg-color: #f9f9f9;
+  --body-bg-color: #f9f9f9;
+  --menu-bg-color: #1f1f1f;
+  --primary-bg-color: #1c90ef;
+  --primary-disabled-bg-color: rgb(122, 176, 221);
+  --secondary-bg-color: #cecece;
+  --negative-bg-color: #d83021;
+  --input-bright-border-color: #787878;
+  --input-bright-text-color: #525252;
+  --input-dark-bg-color: black;
+  --positive-text-color: #6eb4ed;
+  --negative-text-color: #ad3621;
+  --negative-text-color-dark: #d36b6b;
+  --weak-text-color: #787878;
+  --weak-text-color-dark: #e4e4e4;
 }
 
 body {
-  background-color: var(--bg-color);
+  background-color: var(--body-bg-color);
   margin: 0;
   padding: 0;
   width: 100vw;
+}
+input {
+  all: unset;
+}
+button {
+  all: unset;
+}
+a {
+  all: unset;
+}
+
+.color-scheme-menu {
+  background-color: var(--menu-bg-color);
+  color: white;
+}
+
+.input-bright {
+  border: 1px solid var(--input-bright-border-color);
+  color: var(--input-bright-text-color);
+}
+.input-bright:focus {
+  background-color: var(--secondary-bg-color);
+}
+
+.input-dark {
+  border: none;
+  background-color: var(--input-dark-bg-color);
+  color: var(--weak-text-color-dark);
+}
+
+.main-button {
+  background-color: var(--primary-bg-color);
+  color: white;
+}
+.main-button:disabled {
+  background-color: var(--primary-disabled-bg-color);
+}
+.normal-button {
+  background-color: var(--menu-bg-color);
+  color: white;
+}
+.normal-button-bright {
+  background-color: white;
+  color: black;
+}
+.secondary-button {
+  background-color: var(--secondary-bg-color);
+  color: black;
+}
+.negative-button {
+  background-color: var(--negative-bg-color);
+  color: white;
+}
+.negative-button-outline {
+  background-color: transparent;
+  border: 1px solid var(--negative-bg-color);
+  color: var(--negative-bg-color);
+}
+
+.danger-msg {
+  color: var(--negative-text-color);
 }
 
 /* login e cadastrar */

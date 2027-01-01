@@ -1,15 +1,18 @@
-import { Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
-import { Operacao } from '../../../../../shared/model/operacao';
+import { Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Historico } from '../../../../operacoes/historico';
 import { HistoricoRegistroActions } from './historico-registro-actions/historico-registro-actions';
 import { MatIconModule } from '@angular/material/icon';
 import { Registro } from '../../../../../shared/model/registro';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
-  imports: [HistoricoRegistroActions, MatIconModule],
+  imports: [HistoricoRegistroActions, MatIconModule, DecimalPipe],
   selector: 'li[app-historico-registro]',
   styleUrl: './historico-registro.css',
   templateUrl: './historico-registro.html',
+  host: {
+    '[class]': "'color-scheme-menu'",
+  },
 })
 export class HistoricoRegistro {
   registro = input.required<Registro>();

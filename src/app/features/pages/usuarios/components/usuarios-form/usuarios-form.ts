@@ -4,9 +4,10 @@ import { UsuariosFormInputField } from './usuarios-form-input-field/usuarios-for
 import { RouterLink } from '@angular/router';
 import { InputFieldGroup } from '../../../../../shared/model/input-field-group';
 import { ControlContainer, FormGroupDirective, ReactiveFormsModule } from '@angular/forms';
+import { UsuariosFormErrorMessage } from './usuarios-form-input-field/usuarios-form-error-message/usuarios-form-error-message';
 
 @Component({
-  imports: [UsuariosFormInputField, RouterLink, ReactiveFormsModule],
+  imports: [UsuariosFormInputField, RouterLink, ReactiveFormsModule, UsuariosFormErrorMessage],
   selector: 'form[app-usuarios-form]',
   styleUrl: './usuarios-form.css',
   templateUrl: './usuarios-form.html',

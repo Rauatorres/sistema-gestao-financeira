@@ -13,10 +13,13 @@
 }
 
 <div>
-  <p appInvalidMessage>{{ submitFailedMessage() }}</p>
+  <app-usuarios-form-error-message
+    [validator]="submitFailedMessage() != ''"
+    [message]="submitFailedMessage()"
+  />
 </div>
 
-<button class="button main" type="submit" [disabled]="!submitButton().valid()">
+<button class="main-button" type="submit" [disabled]="!submitButton().valid()">
   {{ submitButton().text }}
 </button>
-<a class="button normal" [routerLink]="[redirectButton().url]">{{ redirectButton().text }}</a>
+<a class="normal-button" [routerLink]="[redirectButton().url]">{{ redirectButton().text }}</a>

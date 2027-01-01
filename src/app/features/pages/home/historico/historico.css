@@ -1,4 +1,4 @@
-section {
+/* section {
   margin-bottom: 4rem;
   max-width: calc(100vw - 4rem);
 }
@@ -53,7 +53,6 @@ section {
 }
 
 .area-titulo-tabela-historico div {
-  /* border: 1px solid black; */
   box-sizing: border-box;
   margin-bottom: 1rem;
 }
@@ -102,7 +101,6 @@ section {
   display: flex;
   align-items: center;
   height: 0.8rem;
-  /* font-size: 1.2rem; */
 }
 
 @media (min-width: 768px) {
@@ -156,4 +154,4 @@ section {
     height: 1.2rem;
     padding-bottom: 0.2rem;
   }
-}
+} */

@@ -1,4 +1,12 @@
-section {
+.indicador-moeda-input {
+  color: var(--input-bright-text-color);
+}
+
+.section-title-date {
+  color: var(--weak-text-color);
+}
+
+/* section {
   margin: 3rem 0;
 
   @media (min-width: 768px) {
@@ -13,8 +21,6 @@ section {
 
   @media (min-width: 468px) {
     flex-direction: row;
-    /* justify-content: space-between;
-    gap: 4rem; */
   }
 
   @media (min-width: 768px) {
@@ -75,11 +81,9 @@ section {
 
 .valor-input {
   all: unset;
-  /* background-color: red; */
   text-align: right;
   width: 3rem;
   @media (min-width: 768px) {
-    /* width: 7rem; */
   }
 }
 .valor-input::-webkit-outer-spin-button,
@@ -90,10 +94,6 @@ section {
 }
 
 .indicador-moeda-input {
-  /* position: absolute; */
-  /* display: block; */
-  /* left: 3rem; */
-  /* margin-left: -7rem; */
   cursor: default;
 }
 
@@ -108,17 +108,8 @@ section {
 }
 
 @media (min-width: 468px) {
-  /* .title {
-    font-size: 1.2rem;
-  }
-  .saldo-input {
-    font-size: 1rem;
-  } */
   .lancamento-form {
     margin: 0 auto;
     width: 40%;
   }
-  /* .buttons-area {
-    width: 100%;
-  } */
-}
+} */

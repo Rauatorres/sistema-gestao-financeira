@@ -9,6 +9,9 @@ import { FooterItem } from '../../../../../shared/ui/directives/footer-link-item
   selector: 'footer[app-footer]',
   styleUrl: './footer.css',
   templateUrl: './footer.html',
+  host: {
+    '[class]': "'color-scheme-menu'",
+  },
 })
 export class Footer {
   private iconRegistry = inject(MatIconRegistry);

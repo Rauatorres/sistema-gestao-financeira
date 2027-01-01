@@ -4,9 +4,10 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Auth } from '../../../../core/api/auth';
 import { UsuariosForm } from '../components/usuarios-form/usuarios-form';
 import { InputField } from '../../../../shared/model/input-field';
+import { Footer } from '../components/footer/footer';
 
 @Component({
-  imports: [ReactiveFormsModule, UsuariosForm],
+  imports: [ReactiveFormsModule, UsuariosForm, Footer],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
